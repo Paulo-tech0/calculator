@@ -1,6 +1,7 @@
 const operations = {
   wholeFirstNumber: [],
   wholeSecondNumber: [],
+  operands: [],
   firstNumber: null,
   secondNumber: null,
   operator: null,
@@ -22,8 +23,6 @@ const operations = {
     else if (this.operator === "-") return this.subtract();
     else if (this.operator === "*") return this.multiply();
     else if (this.operator === "/") return this.divide();
-    else if (this.operator === "=") return ;
-    else if (this.operator === "C") return ;
   },
 };
 const container = document.querySelector("#container");
@@ -36,22 +35,23 @@ container.addEventListener("click",event=>{
   if (!operations.firstNumber){
     if (!isNaN(number_clicked)&&typeof(number_clicked)==="number"){
       operations.wholeFirstNumber.push(number_clicked);
-      results.textContent=`${operations.wholeFirstNumber.join("")}`
     }
     else if (isNaN(number_clicked)){
       operations.firstNumber = operations.wholeFirstNumber.join("");
+      operations.operands.push(operations.firstNumber);
     }
   }
-  else if (!operations.operator&&isNaN(number_clicked)){
+  else if (!operations.operator&&isNaN(number_clicked)&&event.target.textContent!="="&&event.target.textContent!="C"){
     operations.operator = event.target.textContent;
+    operations.operands.push(operations.operator);
   }
   else if (!operations.secondNumber){
     if (!isNaN(number_clicked)&&typeof(number_clicked)==="number"){
       operations.wholeSecondNumber.push(number_clicked);
-      results.textContent=`${operations.firstNumber}${operations.operator}${operations.wholeSecondNumber.join("")}`
     }
     else if (event.target.textContent==="="){
       operations.secondNumber = operations.wholeSecondNumber.join("");
     }
   }
+  results.textContent=`${operations.operands.join("")}`
 });
