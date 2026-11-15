@@ -21,3 +21,16 @@ const operations = {
     else if (this.operator === "/") return this.divide();
   },
 };
+const container = document.querySelector("#container");
+const results = document.querySelector("#results");
+const numbers = document.querySelector("#numbers");
+const operators = document.querySelector("#operators");
+
+container.addEventListener("click",event=>{
+  let number_clicked = +event.target.textContent;
+  console.log(number_clicked); //testing
+  if (typeof(number_clicked)==="number"){
+    operations.firstNumber=number_clicked;
+    results.textContent=`${operations.firstNumber}`
+  }
+});
