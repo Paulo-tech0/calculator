@@ -32,7 +32,8 @@ const operators = document.querySelector("#operators");
 
 container.addEventListener("click",event=>{
   let number_clicked = +event.target.textContent;
-  if (!operations.firstNumber){
+  if (event.target.parentNode.parentNode != container) return;
+  else if (!operations.firstNumber){
     if (!isNaN(number_clicked)&&typeof(number_clicked)==="number"){
       operations.wholeFirstNumber.push(number_clicked);
     }
