@@ -42,7 +42,7 @@ container.addEventListener("click",event=>{
     }*/
   }
   else if (operations.operator===null&&event.target.textContent!="="&&event.target.textContent!="C"){
-    operations.firstNumber = operations.wholeFirstNumber.join("");
+    operations.firstNumber = +operations.wholeFirstNumber.join("");
     operations.operands.push(operations.firstNumber);
     operations.operator = event.target.textContent;
     operations.operands.push(operations.operator);
@@ -51,7 +51,7 @@ container.addEventListener("click",event=>{
     operations.wholeSecondNumber.push(number_clicked);
   }
   else if (event.target.textContent==="="){
-    operations.secondNumber = operations.wholeSecondNumber.join("");
+    operations.secondNumber = +operations.wholeSecondNumber.join("");
     operations.operands.push(operations.operator);
     operations.evaluation = operations.operate(operations.firstNumber,operations.operator,operations.secondNumber);
     }
