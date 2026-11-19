@@ -1,7 +1,6 @@
 const operations = {
   wholeFirstNumber: [],
   wholeSecondNumber: [],
-  operands: [],
   firstNumber: null,
   secondNumber: null,
   operator: null,
@@ -27,7 +26,6 @@ const operations = {
   clear: function (){
     this.wholeFirstNumber = [];
     this.wholeSecondNumber = [];
-    this.operands = [];
     this.firstNumber = null;
     this.secondNumber = null;
     this.operator = null;
@@ -47,15 +45,17 @@ container.addEventListener("click",event=>{
     operations.evaluation = null;
     operations.secondNumber = null;
     operations.operator = event.target.textContent;
-    operations.operands = null;
+    return;
   }
   else if (operations.evaluation!=null&&typeof(number_clicked)==="number"&&!isNaN(number_clicked)){
     operations.clear();
     operations.wholeFirstNumber.push(number_clicked);
+    results.textContent = `${operations.wholeFirstNumber.join("")}`;
     return;
   }
   else if (event.target.textContent==="C"){
     operations.clear();
+    results.textContent = ``;
   }
   //get first number
   else if (operations.firstNumber===null&&typeof(number_clicked)==="number"&&!isNaN(number_clicked)){
@@ -65,9 +65,7 @@ container.addEventListener("click",event=>{
   //get operator
   else if (operations.operator===null&&event.target.textContent!="="&&event.target.textContent!="C"){
     operations.firstNumber = +operations.wholeFirstNumber.join("");
-    operations.operands.push(operations.firstNumber);
     operations.operator = event.target.textContent;
-    operations.operands.push(operations.operator);
     results.textContent = `${operations.wholeFirstNumber.join("")}${operations.operator}`;
   }
   //get second number
@@ -78,10 +76,9 @@ container.addEventListener("click",event=>{
   //evaluate if "=" is pressed
   else if (event.target.textContent==="="){
     operations.secondNumber = +operations.wholeSecondNumber.join("");
-    operations.operands.push(operations.operator);
     operations.evaluation = operations.operate(operations.firstNumber,operations.operator,operations.secondNumber);
     results.textContent = `${operations.evaluation}`;
     }
-  console.log(`operations.firstNumber:${operations.firstNumber}\noperations.secondNumber:${operations.secondNumber}\noperations.operator:${operations.operator}\n${operations.evaluation}\noperations.wholeFirstNumber.join(""):${operations.wholeFirstNumber.join("")}\noperations.wholeSecondNumber.join(""):${operations.wholeSecondNumber.join("")}\noperations.operands.join(""):${operations.operands.join("")}\noperations.evaluation:${operations.evaluation}`)
+  console.log(`operations.firstNumber:${operations.firstNumber}\noperations.secondNumber:${operations.secondNumber}\noperations.operator:${operations.operator}\n${operations.evaluation}\noperations.wholeFirstNumber.join(""):${operations.wholeFirstNumber.join("")}\noperations.wholeSecondNumber.join(""):${operations.wholeSecondNumber.join("")}\noperations.evaluation:${operations.evaluation}`)
   }
 );
