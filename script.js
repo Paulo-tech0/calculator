@@ -15,7 +15,8 @@ const operations = {
     return a*b;
   },
   divide: function (a,b){
-    return a/b;
+    if (b===0) return `OOPS`;
+    return +Number.parseFloat(a/b).toFixed(5);
   },
   operate: function (num1,operat,num2){
     if (operat === "+") return  this.add(num1,num2);
@@ -34,8 +35,6 @@ const operations = {
 };
 const container = document.querySelector("#container");
 const results = document.querySelector("#results");
-const numbers = document.querySelector("#numbers");
-const operators = document.querySelector("#operators");
 
 container.addEventListener("click",event=>{
   let number_clicked = +event.target.textContent;
@@ -49,14 +48,12 @@ container.addEventListener("click",event=>{
     operations.wholeSecondNumber = [];
     operations.operator = event.target.textContent;
     results.textContent = `${operations.firstNumber}${operations.operator}`;
-    //return;
   }
   //resets the calculations if one number is pressed immediately after one evaluation
   else if (operations.evaluation!=null&&typeof(number_clicked)==="number"&&!isNaN(number_clicked)){
     operations.clear();
     operations.wholeFirstNumber.push(number_clicked);
     results.textContent = `${operations.wholeFirstNumber.join("")}`;
-    return;
   }
   //resets the calculations and the results display if "C" is pressed
   else if (event.target.textContent==="C"){
@@ -74,6 +71,10 @@ container.addEventListener("click",event=>{
     operations.operator = event.target.textContent;
     results.textContent = `${operations.firstNumber}${operations.operator}`;
   }
+  //if another operator is pressed immediately after one operator is already pressed, it is replaced (bug is here)
+  else if (operations.firstNumber!=null&&operations.operator!=null&&operations.secondNumber===null&&operations.wholeSecondNumber===[]&&isNaN(number_clicked)&&event.target.textContent!="="&&event.target.textContent!="C"){
+    operations.operator = event.target.textContent;
+  }
   //get second number
   else if (operations.secondNumber===null&&typeof(number_clicked)==="number"&&!isNaN(number_clicked)){
     operations.wholeSecondNumber.push(number_clicked);
@@ -85,6 +86,22 @@ container.addEventListener("click",event=>{
     operations.evaluation = operations.operate(operations.firstNumber,operations.operator,operations.secondNumber);
     results.textContent = `${operations.evaluation}`;
     }
+  //evaluate the expression if first number, operator and second number is given, and another operator is pressed
+  else {
+    operations.secondNumber = +operations.wholeSecondNumber.join("");
+    operations.evaluation = operations.operate(operations.firstNumber,operations.operator,operations.secondNumber);
+    operations.operator = event.target.textContent;
+    results.textContent = `${operations.evaluation}${operations.operator}`;
+    if (operations.evaluation === "OOPS") {
+      operations.clear();
+      return;
+    }
+    operations.firstNumber = operations.evaluation;
+    operations.wholeFirstNumber = [];
+    operations.wholeSecondNumber = [];
+    operations.secondNumber = null;
+    operations.evaluation = null;
+  }
   //testing
   console.log(`operations.firstNumber:${operations.firstNumber}\noperations.secondNumber:${operations.secondNumber}\noperations.operator:${operations.operator}\noperations.wholeFirstNumber.join(""):${operations.wholeFirstNumber.join("")}\noperations.wholeSecondNumber.join(""):${operations.wholeSecondNumber.join("")}\noperations.evaluation:${operations.evaluation}`)
   }
