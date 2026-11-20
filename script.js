@@ -72,12 +72,12 @@ container.addEventListener("click",event=>{
   else if (operations.operator===null&&event.target.textContent!="="&&event.target.textContent!="C"){
     operations.firstNumber = +operations.wholeFirstNumber.join("");
     operations.operator = event.target.textContent;
-    results.textContent = `${operations.wholeFirstNumber.join("")}${operations.operator}`;
+    results.textContent = `${operations.firstNumber}${operations.operator}`;
   }
   //get second number
   else if (operations.secondNumber===null&&typeof(number_clicked)==="number"&&!isNaN(number_clicked)){
     operations.wholeSecondNumber.push(number_clicked);
-    results.textContent = `${operations.wholeFirstNumber.join("")}${operations.operator}${operations.wholeSecondNumber.join("")}`;
+    results.textContent = `${operations.firstNumber}${operations.operator}${operations.wholeSecondNumber.join("")}`;
   }
   //evaluate if "=" is pressed
   else if (event.target.textContent==="="){
