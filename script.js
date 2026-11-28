@@ -82,7 +82,7 @@ container.addEventListener("click",event=>{
     results.textContent = `${operations.firstNumber}${operations.operator}${operations.wholeSecondNumber.join("")}`;
   }
   //evaluate if "=" is pressed
-  else if (event.target.textContent==="="){
+  else if (event.target.textContent==="="&&operations.firstNumber!=null&&operations.wholeSecondNumber.length>0){
     operations.secondNumber = +operations.wholeSecondNumber.join("");
     operations.evaluation = operations.operate(operations.firstNumber,operations.operator,operations.secondNumber);
     if (operations.evaluation === Infinity||operations.evaluation===-Infinity) {
