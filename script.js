@@ -85,7 +85,7 @@ container.addEventListener("click",event=>{
   else if (event.target.textContent==="="){
     operations.secondNumber = +operations.wholeSecondNumber.join("");
     operations.evaluation = operations.operate(operations.firstNumber,operations.operator,operations.secondNumber);
-    if (operations.evaluation === Infinity) {
+    if (operations.evaluation === Infinity||operations.evaluation===-Infinity) {
       results.textContent = `Invalid operation`;
       operations.clear();
       return;
@@ -96,7 +96,7 @@ container.addEventListener("click",event=>{
   else if (operations.firstNumber!=null&&typeof(number_clicked)==="number"&&isNaN(number_clicked)&&operations.wholeSecondNumber.length>0&&operations.secondNumber===null) {
     operations.secondNumber = +operations.wholeSecondNumber.join("");
     operations.evaluation = operations.operate(operations.firstNumber,operations.operator,operations.secondNumber);
-    if (operations.evaluation === Infinity) {
+    if (operations.evaluation === Infinity||operations.evaluation===-Infinity) {
       results.textContent = `Invalid operation`;
       operations.clear();
       return;}
