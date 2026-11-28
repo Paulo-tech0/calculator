@@ -71,7 +71,7 @@ container.addEventListener("click",event=>{
     operations.operator = event.target.textContent;
     results.textContent = `${operations.firstNumber}${operations.operator}`;
   }
-  //if another operator is pressed immediately after one operator is already pressed, it is replaced (bug is here)
+  //if another operator is pressed immediately after one operator is already pressed, it is replaced
   else if (operations.firstNumber!=null&&operations.operator!=null&&operations.secondNumber===null&&operations.wholeSecondNumber.length===0&&isNaN(number_clicked)&&event.target.textContent!="="&&event.target.textContent!="C"){
     operations.operator = event.target.textContent;
     results.textContent = `${operations.firstNumber}${operations.operator}`;
@@ -92,14 +92,14 @@ container.addEventListener("click",event=>{
     }
     results.textContent = `${operations.evaluation}`;
     }
-  //evaluate the expression if first number, operator and second number is given, and another operator is pressed (bug may be here)
+  //evaluate the expression if first number, operator and second number is given, and another operator is pressed
   else if (operations.firstNumber!=null&&typeof(number_clicked)==="number"&&isNaN(number_clicked)&&operations.wholeSecondNumber.length>0&&operations.secondNumber===null) {
     operations.secondNumber = +operations.wholeSecondNumber.join("");
     operations.evaluation = operations.operate(operations.firstNumber,operations.operator,operations.secondNumber);
     if (operations.evaluation === Infinity) {
       results.textContent = `Invalid operation`;
       operations.clear();
-      return;
+      return;}
     operations.operator = event.target.textContent;
     results.textContent = `${operations.evaluation}${operations.operator}`;
     operations.firstNumber = operations.evaluation;
@@ -111,5 +111,4 @@ container.addEventListener("click",event=>{
   //testing
   console.log(`operations.firstNumber:${operations.firstNumber}\noperations.secondNumber:${operations.secondNumber}\noperations.operator:${operations.operator}\noperations.wholeFirstNumber.join(""):${operations.wholeFirstNumber.join("")}\noperations.wholeSecondNumber.join(""):${operations.wholeSecondNumber.join("")}\noperations.evaluation:${operations.evaluation}`)
   }
-}
 );
