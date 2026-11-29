@@ -109,9 +109,7 @@ container.addEventListener("click",event=>{
     operations.secondNumber = null;
     operations.evaluation = null;
   }
-  //testing
-  console.log(`operations.firstNumber:${operations.firstNumber}\noperations.secondNumber:${operations.secondNumber}\noperations.operator:${operations.operator}\noperations.wholeFirstNumber.join(""):${operations.wholeFirstNumber.join("")}\noperations.wholeSecondNumber.join(""):${operations.wholeSecondNumber.join("")}\noperations.evaluation:${operations.evaluation}`)
-  }
+}
 );
 
 body.addEventListener("keydown",event=>{
@@ -123,7 +121,7 @@ body.addEventListener("keydown",event=>{
     return;
   }
   //uses previous evaluation as the first number of the new expression, if an operator is pressed immediately after one evaluation
-  else if (operations.evaluation!=null&&isNaN(number_clicked)&&key_pressed!="="&&key_pressed!="C"){
+  else if (operations.evaluation!=null&&isNaN(number_clicked)&&key_pressed!="Enter"&&key_pressed!="="&&key_pressed!="c"&&key_pressed!="Delete"){
     operations.firstNumber = +operations.evaluation;
     operations.evaluation = null;
     operations.secondNumber = null;
@@ -149,13 +147,13 @@ body.addEventListener("keydown",event=>{
     results.textContent = `${operations.wholeFirstNumber.join("")}`;
   }
   //get operator
-  else if (operations.operator===null&&key_pressed!="="&&key_pressed!="c"){
+  else if (operations.operator===null&&key_pressed!="="&&key_pressed!="c"&&key_pressed!="Enter"&&key_pressed!="Delete"){
     operations.firstNumber = +operations.wholeFirstNumber.join("");
     operations.operator = key_pressed;
     results.textContent = `${operations.firstNumber}${operations.operator}`;
   }
   //if another operator is pressed immediately after one operator is already pressed, it is replaced
-  else if (operations.firstNumber!=null&&operations.operator!=null&&operations.secondNumber===null&&operations.wholeSecondNumber.length===0&&isNaN(number_clicked)&&key_pressed!="="&&key_pressed!="C"){
+  else if (operations.firstNumber!=null&&operations.operator!=null&&operations.secondNumber===null&&operations.wholeSecondNumber.length===0&&isNaN(number_clicked)&&key_pressed!="Enter"&&key_pressed!="="&&key_pressed!="c"&&key_pressed!="Delete"){
     operations.operator = key_pressed;
     results.textContent = `${operations.firstNumber}${operations.operator}`;
   }
@@ -194,7 +192,5 @@ body.addEventListener("keydown",event=>{
   else {
     return;
   }
-  //testing
-  console.log(`operations.firstNumber:${operations.firstNumber}\noperations.secondNumber:${operations.secondNumber}\noperations.operator:${operations.operator}\noperations.wholeFirstNumber.join(""):${operations.wholeFirstNumber.join("")}\noperations.wholeSecondNumber.join(""):${operations.wholeSecondNumber.join("")}\noperations.evaluation:${operations.evaluation}`)
-  }
+}
 );
