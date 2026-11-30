@@ -63,6 +63,9 @@ container.addEventListener("click",event=>{
   }
   //get first number
   else if (operations.firstNumber===null&&typeof(number_clicked)==="number"&&!isNaN(number_clicked)){
+    if (operations.wholeFirstNumber[0]===0){
+      return;
+    }
     operations.wholeFirstNumber.push(number_clicked);
     results.textContent = `${operations.wholeFirstNumber.join("")}`;
   }
@@ -79,6 +82,9 @@ container.addEventListener("click",event=>{
   }
   //get second number
   else if (operations.secondNumber===null&&typeof(number_clicked)==="number"&&!isNaN(number_clicked)){
+    if (operations.wholeSecondNumber[0]===0){
+      return;
+    }
     operations.wholeSecondNumber.push(number_clicked);
     results.textContent = `${operations.firstNumber}${operations.operator}${operations.wholeSecondNumber.join("")}`;
   }
@@ -143,6 +149,9 @@ body.addEventListener("keydown",event=>{
   }
   //get first number
   else if (operations.firstNumber===null&&typeof(number_clicked)==="number"&&!isNaN(number_clicked)){
+    if (operations.wholeFirstNumber[0]===0){
+      return;
+    }
     operations.wholeFirstNumber.push(number_clicked);
     results.textContent = `${operations.wholeFirstNumber.join("")}`;
   }
@@ -159,6 +168,9 @@ body.addEventListener("keydown",event=>{
   }
   //get second number
   else if (operations.secondNumber===null&&typeof(number_clicked)==="number"&&!isNaN(number_clicked)){
+    if (operations.wholeSecondNumber[0]===0){
+      return;
+    }
     operations.wholeSecondNumber.push(number_clicked);
     results.textContent = `${operations.firstNumber}${operations.operator}${operations.wholeSecondNumber.join("")}`;
   }
