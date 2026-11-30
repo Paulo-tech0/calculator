@@ -40,6 +40,10 @@ const results = document.querySelector("#results");
 container.addEventListener("click",event=>{
   let number_clicked = +event.target.textContent;
   if (event.target.parentNode.parentNode != container) return;
+  //
+  else if (operations.firstNumber===null&&operations.secondNumber===null&&operations.operator===null&&isNaN(number_clicked)&&operations.wholeFirstNumber.length===0&&operations.wholeSecondNumber.length===0){
+    return;
+  }
   //uses previous evaluation as the first number of the new expression, if an operator is pressed immediately after one evaluation
   else if (operations.evaluation!=null&&isNaN(number_clicked)&&event.target.textContent!="="&&event.target.textContent!="C"){
     operations.firstNumber = +operations.evaluation;
@@ -124,6 +128,10 @@ body.addEventListener("keydown",event=>{
   let acceptable = [0,1,2,3,4,5,6,7,8,9,"+","-","*","/","Enter","c","Delete","="];
   if (!acceptable.includes(+key_pressed)&&!isNaN(number_clicked)) return;
   else if (!acceptable.includes(key_pressed)&&typeof(number_clicked)==="number"&&isNaN(number_clicked)){
+    return;
+  }
+  //
+  else if (operations.firstNumber===null&&operations.secondNumber===null&&operations.operator===null&&isNaN(number_clicked)&&operations.wholeFirstNumber.length===0&&operations.wholeSecondNumber.length===0){
     return;
   }
   //uses previous evaluation as the first number of the new expression, if an operator is pressed immediately after one evaluation
